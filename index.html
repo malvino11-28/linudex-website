@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linudex — De celular a desktop Linux</title>
+  <meta name="description" content="Um Galaxy S10+ com a tela danificada, transformado em um desktop Linux sem root. Explore a montagem, o Debian 13 e o XFCE sobre Android e Samsung DeX.">
+  <meta name="theme-color" content="#0a1120">
+  <script>
+    // Resolve the saved choice before loading the stylesheet to prevent a flash.
+    try {
+      if (localStorage.getItem('linudex.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch { /* A first visit or blocked storage uses dark mode. */ }
+  </script>
+  <meta property="og:title" content="Linudex — De celular a desktop Linux">
+  <meta property="og:description" content="Como um Galaxy S10+ ganhou uma segunda vida com Debian 13 e XFCE. Um projeto de Kauan Malvino Garcia.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/linudex.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/lx.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/dm-sans-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.1A9.1 9.1 0 1 1 10.9 3 7.3 7.3 0 0 0 21 13.1Z"/></symbol>
+  <symbol id="identity" viewBox="0 0 84 44"><path stroke="none" fill="var(--logo-l)" d="M20 1H31L16 33H41L32 43H0Z"/><path stroke="none" fill="var(--logo-x)" d="M34 1H48L58 14L70 1H84L64 22L80 43H66L56 30L44 43H30L50 22Z"/></symbol>
+  <!-- Match the contours of the existing illustration on dark backgrounds.
+       The source image and its original white canvas stay unchanged. -->
+  <defs>
+    <clipPath id="assembly" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.00079744816587)" d="M160 306 L887 25 Q926 9 953 29 L1162 181 Q1175 191 1175 210 Q1176 231 1154 240 L402 536 Q370 549 345 530 L159 383 Q144 374 142 353 Q138 318 160 306Z"/>
+      <path transform="scale(0.00079744816587)" d="M295 629 L295 605 Q295 590 312 584 L948 380 Q971 371 991 385 L1105 462 Q1111 466 1111 474 L1110 518 Q1110 533 1091 540 L450 748 Q416 759 388 738 L302 670 Q296 665 295 656 Q205 607 132 628 C84 642 94 683 143 711 Q151 709 178 724 L190 720 Q197 718 204 722 L277 757 Q284 760 283 769 L303 782 Q308 790 300 795 L275 805 Q268 809 258 801 Q243 807 231 801 L155 765 Q147 760 149 747 L132 735 L131 729 C60 686 62 631 123 610 Q199 583 295 629Z"/>
+      <path transform="scale(0.00079744816587)" d="M152 879 L923 642 Q941 637 953 644 L1165 795 Q1175 801 1175 820 L1173 926 Q1173 939 1161 943 L388 1210 Q371 1217 360 1207 L152 1040 Q143 1033 143 1021 L143 895 Q143 882 152 879Z"/>
+    </clipPath>
+  </defs>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.1.8-.25.8-.56v-2.1c-3.26.71-3.95-1.37-3.95-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.79 2.75 1.28 3.42.98.1-.75.41-1.27.75-1.56-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.12-.3-.51-1.49.12-3.1 0 0 .99-.31 3.22 1.2A11.3 11.3 0 0 1 12 6.34c.99 0 1.98.13 2.91.39 2.24-1.51 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1a4.53 4.53 0 0 1 1.2 3.15c0 4.51-2.75 5.49-5.36 5.78.42.36.79 1.08.79 2.18v3.11c0 .31.21.67.8.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+  <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.25" ry="9.6"/><path d="M2.4 12h19.2"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.5c0-1.55 1.41-2.3 2.7-1.55l13 7.54c1.16.68 1.16 2.34 0 3.02l-13 7.54c-1.29.75-2.7 0-2.7-1.55Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14M16.5 5v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><rect x="8.5" y="8.5" width="7" height="7" rx=".7"/><path d="M8 2v2.5m4-2.5v2.5M16 2v2.5M8 19.5V22m4-2.5V22m4-2.5V22M2 8h2.5M2 12h2.5M2 16h2.5m15-8H22m-2.5 4H22m-2.5 4H22"/></symbol>
+  <symbol id="ram" viewBox="0 0 24 24"><path d="M2 5.5h20v10H2zM2 15.5v3h20v-3M5 18.5v-3m3.5 3v-3m3.5 3v-3m3.5 3v-3m3.5 3v-3"/><path d="M5 9v3m3.5-3v3M12 9v3m3.5-3v3M19 9v3"/></symbol>
+  <symbol id="disk" viewBox="0 0 24 24"><path d="m2 13 3.2-8a2 2 0 0 1 1.9-1.2h9.8A2 2 0 0 1 18.8 5l3.2 8"/><rect x="2" y="12" width="20" height="8" rx="2"/><path d="M6 16h.01M10 16h.01"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="files" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20"/></symbol>
+</svg>
+<a class="skip" href="#inicio" data-en="Skip to content">Pular para o conteúdo</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#inicio" aria-label="Linudex"><svg aria-hidden="true" viewBox="0 0 84 44"><use href="#identity"/></svg>Linudex</a>
+    <nav id="links" aria-label="Menu">
+      <a href="#inicio" aria-current="location" data-en="Overview">Visão geral</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#sistema" data-en="System">Sistema</a>
+      <a href="#evolucao" data-en="Milestones">Evolução</a>
+    </nav>
+    <div class="tools">
+      <button id="theme" type="button" aria-label="Ativar modo claro">
+        <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+        <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+      </button>
+      <div class="language">
+        <button id="lang" aria-expanded="false" aria-controls="languages" aria-label="Idioma" data-label="Language">
+          <svg><use href="#world"/></svg><span>PT</span><svg class="chevron"><use href="#drop"/></svg>
+        </button>
+        <div id="languages" hidden>
+          <button lang="pt-BR" data-lang="pt" aria-pressed="true">Português</button>
+          <button lang="en" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+      <a class="button git" href="https://github.com/malvino11-28/linudex" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
+      <button id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="inicio" aria-labelledby="heading">
+    <div class="blueprint"></div>
+    <div class="wrap hero">
+      <div class="intro">
+        <a class="badge" href="#evolucao"><span class="dot"></span><span data-en="v1.0.0 in development">v1.0.0 em desenvolvimento</span></a>
+        <h1 id="heading"><span data-en="From phone to">De celular a</span><br><em data-en="Linux desktop.">desktop Linux.</em></h1>
+        <p data-en="Linudex turns a Galaxy S10+ with a broken screen into a Linux computer. Debian 13 and XFCE run on Android, with no root access required.">O Linudex transforma um Galaxy S10+ com a tela quebrada em um computador Linux com Debian 13 e XFCE, sem precisar de root.</p>
+        <div class="actions">
+          <button type="button" class="button primary" id="tour"><svg><use href="#play"/></svg><span class="wide" data-en="See how it works">Ver como funciona</span><span class="narrow" data-en="Take the tour">Ver o tour</span></button>
+          <a class="button outline docs" href="https://github.com/malvino11-28/linudex/blob/main/README.pt.md" target="_blank" rel="noopener noreferrer"><svg><use href="#book"/></svg><span data-en="Documentation">Documentação</span></a>
+        </div>
+      </div>
+      <div class="product">
+        <div class="model">
+          <svg class="guides" aria-hidden="true" viewBox="0 0 1254 1254">
+            <path d="M161 383V884M372 541V810M1156 238V789M1107 528V754"/>
+          </svg>
+          <img src="./assets/linudex.webp" width="1254" height="1254" fetchpriority="high" alt="Vista ilustrativa do Galaxy S10+, do hub USB-C e do gabinete com dois ventiladores, em camadas." data-alt="Illustrated exploded view of the Galaxy S10+, USB-C hub and dual-fan case.">
+          <button class="point" data-part="phone" aria-label="Galaxy S10+" aria-haspopup="dialog"><svg><use href="#plus"/></svg><span>Galaxy S10+</span></button>
+          <button class="point" data-part="hub" aria-label="Hub USB-C" data-label="USB-C hub" aria-haspopup="dialog"><svg><use href="#plus"/></svg><span data-en="USB-C hub">Hub USB-C</span></button>
+          <button class="point" data-part="fans" aria-label="Refrigeração" data-label="Cooling" aria-haspopup="dialog"><svg><use href="#plus"/></svg><span data-en="Cooling">Refrigeração</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="specs">
+    <dl class="wrap">
+      <div><dt><svg><use href="#cpu"/></svg><span data-en="Processor">Processador</span></dt><dd>Exynos 9820</dd></div>
+      <div><dt><svg><use href="#ram"/></svg><span data-en="Memory">Memória RAM</span></dt><dd>8 GB</dd></div>
+      <div><dt><svg><use href="#disk"/></svg><span data-en="Internal + microSD">Interno + microSD</span></dt><dd>128 GB + 128 GB</dd></div>
+      <div><dt><svg><use href="#monitor"/></svg><span data-en="HDMI output">Saída HDMI</span></dt><dd>1920 × 1080</dd></div>
+    </dl>
+  </div>
+  <section id="hardware" class="wrap section split">
+    <div class="gallery">
+      <button class="focus-image" aria-label="Ampliar foto" data-label="Enlarge photo">
+        <img id="photo" loading="lazy" src="./assets/mount.webp" width="1448" height="1086" alt="Gabinete Nano aberto, com o Galaxy S10+ e as ventoinhas ligadas.">
+        <span><svg><use href="#expand"/></svg></span>
+      </button>
+      <div class="thumbnails" role="group" aria-label="Fotos" data-label="Photos"></div>
+    </div>
+    <div class="story">
+      <p class="eyebrow">Hardware</p>
+      <h2 data-en="The screen broke. The phone kept working.">A tela quebrou. O resto ainda funcionava.</h2>
+      <p data-en="The S10+ could still send video over USB-C. With a monitor, keyboard and mouse, Samsung DeX gave it a new screen and a place on the desk.">O S10+ ainda enviava vídeo pela porta USB-C. Com um monitor, teclado e mouse, o Samsung DeX deu ao aparelho uma nova tela e um lugar na mesa.</p>
+      <p data-en="A compact Nano case holds the phone, an 8-in-1 hub and two 80 mm exhaust fans. An extension moves the headphone jack to the back of the case.">Dentro de um gabinete Nano, o celular divide espaço com um hub 8 em 1 e duas ventoinhas de 80 mm que expulsam o ar quente. Uma extensão leva a saída de fone até a traseira.</p>
+      <div class="cost">
+        <div><span data-en="Assembly cost">Custo da montagem</span><strong id="price" aria-live="polite">R$ 872,05</strong></div>
+        <label><input type="checkbox" checked id="monitor-cost"><span class="switch"></span><span data-en="Include monitor">Incluir monitor</span></label>
+      </div>
+      <small data-en="The phone was already on hand. Prices reflect this build.">O celular foi reaproveitado e não entra no custo.</small>
+      <a class="text-link docs" href="https://github.com/malvino11-28/linudex/blob/main/bom/components.pt.md" target="_blank" rel="noopener noreferrer" data-en="Full parts list">Ver lista de componentes</a>
+    </div>
+  </section>
+  <section class="system" id="sistema">
+    <div class="wrap section">
+      <p class="eyebrow" data-en="System">Sistema</p>
+      <h2 data-en="How Linux runs on Android">Como o Linux roda no Android</h2>
+      <div class="system-layout">
+        <div id="layers" role="group" aria-label="Camadas do sistema" data-label="System layers"></div>
+        <div class="system-visual">
+          <div class="display" id="diagram"></div>
+          <div class="screen-note"><small data-en="Illustration of the system">Representação do sistema</small><a class="text-link docs" href="https://github.com/malvino11-28/linudex/blob/main/docs/architecture.pt.md" target="_blank" rel="noopener noreferrer" data-en="See architecture">Ver arquitetura</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" id="evolucao">
+    <div class="history-head"><div><p class="eyebrow" data-en="Milestones">Evolução</p><h2 data-en="The road to v1.0.0">O caminho até a v1.0.0</h2></div>
+    <a href="https://github.com/malvino11-28/linudex/releases" class="text-link" target="_blank" rel="noopener noreferrer" data-en="Releases on GitHub">Versões no GitHub</a></div>
+    <div class="versions" role="group" aria-label="Versões" data-label="Versions"></div>
+    <div id="milestone" aria-live="polite"></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg aria-hidden="true" viewBox="0 0 84 44"><use href="#identity"/></svg>Linudex</a>
+    <div><span data-en="A project by ">Um projeto de </span><a href="https://github.com/malvino11-28" target="_blank" rel="noopener noreferrer">Kauan Malvino Garcia</a></div>
+    <div class="footlinks"><a href="https://github.com/malvino11-28/linudex" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./LICENSE.txt" target="_blank" rel="noopener">GPL v3</a><button id="credits" data-en="Credits">Créditos</button></div>
+  </div>
+</footer>
+<dialog id="popup" aria-labelledby="pop-title">
+  <div class="modal-inner">
+    <button class="dismiss" autofocus aria-label="Fechar" data-label="Close"><svg><use href="#close"/></svg></button>
+    <div id="popup-body"></div>
+  </div>
+</dialog>
+</body></html>
